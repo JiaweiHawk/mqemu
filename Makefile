@@ -11,7 +11,7 @@ DROPBEAR				:= dropbear-2024.85
 SHARE_TAG 				:= share9p
 USER 					:= $(shell whoami)
 SSH_CONNECTION_ATTEMPTS := 5
-DEBOOTSTRAP_MIRROR		:= https://mirrors.tuna.tsinghua.edu.cn/debian/
+DEBOOTSTRAP_MIRROR		:= https://mirrors.ustc.edu.cn/debian/
 PORT_L0 				:= 1234
 
 ROOTFS_FOR_L1 			:= rootfs_for_l1
