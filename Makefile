@@ -109,9 +109,9 @@ init_env: fini_env
 	sudo ip link add ${BRIDGE_MIGRATE} type bridge
 
 	#创建tap
-	sudo ip tuntap add name ${TAP_FOR_L1} mode tap
-	sudo ip tuntap add name ${TAP_FOR_SRC} mode tap
-	sudo ip tuntap add name ${TAP_FOR_DST} mode tap
+	sudo ip tuntap add name ${TAP_FOR_L1} mode tap user ${USER}
+	sudo ip tuntap add name ${TAP_FOR_SRC} mode tap user ${USER}
+	sudo ip tuntap add name ${TAP_FOR_DST} mode tap user ${USER}
 
 	#添加子网
 	sudo ip addr add ${NET_PREFIX}.1/${NET_MASK} dev ${TAP_FOR_L1}
