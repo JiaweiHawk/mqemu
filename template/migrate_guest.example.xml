@@ -1,11 +1,11 @@
-<!--参考https://libvirt.org/formatdomain.html-->
+<!-- 参考 https://libvirt.org/formatdomain.html -->
+<!-- 热迁移测试 guest 模板，由 Makefile 渲染；占位符：NAME、KERNEL、INITRD、QEMU、CONSOLE_PORT -->
 <domain type="kvm" xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
     <name>{NAME}</name>
     <memory unit="MiB">512</memory>
     <vcpu>1</vcpu>
 
-    <cpu mode="host-passthrough">
-    </cpu>
+    <cpu mode="host-passthrough"/>
 
     <os>
         <type arch="x86_64">hvm</type>
@@ -22,5 +22,4 @@
             <protocol type="telnet"/>
         </serial>
     </devices>
-
 </domain>

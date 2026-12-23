@@ -1,14 +1,14 @@
-<!--参考https://libvirt.org/formatdomain.html-->
+<!-- 参考 https://libvirt.org/formatdomain.html -->
+<!-- 热迁移 src/dst 域模板，由 Makefile 渲染；占位符：NAME、KERNEL、INITRD、QEMU、TAP、MACADDRESS、SHARE_HOST、SHARE_TAG、CONSOLE_PORT、GDB_PORT -->
 <domain type="kvm" xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
     <name>{NAME}</name>
-    <memory unit="GiB">4</memory>
-    <vcpu>4</vcpu>
+    <memory unit="GiB">3</memory>
+    <vcpu>2</vcpu>
 
-    <cpu mode="host-passthrough">
-    </cpu>
+    <cpu mode="host-passthrough"/>
 
     <os>
-        <type arch="x86_64" machine="pc-q35-5.1">hvm</type>
+        <type arch="x86_64">hvm</type>
         <kernel>{KERNEL}</kernel>
         <initrd>{INITRD}</initrd>
         <cmdline>rdinit=/sbin/init panic=-1 console=ttyS0 nokaslr</cmdline>
@@ -24,6 +24,7 @@
 
         <interface type="ethernet">
             <target dev="{TAP}" managed="no"/>
+            <mac address="{MACADDRESS}"/>
             <model type="virtio-net-pci"/>
         </interface>
 
@@ -42,5 +43,4 @@
         <qemu:arg value="-gdb"/>
         <qemu:arg value="tcp::{GDB_PORT}"/>
     </qemu:commandline>
-
 </domain>

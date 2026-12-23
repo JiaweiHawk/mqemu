@@ -2,4 +2,4 @@
 
 SCRIPT_PATH=$(readlink -f "$0")
 SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
-${SCRIPT_DIR}/../libvirt/build/tools/virsh $@
+exec "${SCRIPT_DIR}/libvirt/build/tools/virsh" -c qemu:///session "$@"
