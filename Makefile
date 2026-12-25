@@ -236,6 +236,10 @@ endef # build_debian_rootfs
 help: ## 显示全部目标及说明
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  \033[36m%-34s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
+# 打印指定变量值，供外部脚本查询（如 virsh.sh）
+print_var:
+	@echo $($(VAR))
+
 # =============================================================================
 # Host 构建：内核 / libvirt / QEMU / 子模块
 # =============================================================================
@@ -988,4 +992,4 @@ ssh_l1-dst: ## [Host] ssh 登录 l1-dst
 	debug_l1 gdb_l1_kernel gdb_host_qemu_for_l1 \
 	init_mig fini_mig run_mig \
 	console_l1-src console_l1-dst console_l2-mig_on_l1-src console_l2-mig_on_l1-dst \
-	ssh_l1-src ssh_l1-dst
+	ssh_l1-src ssh_l1-dst print_var
