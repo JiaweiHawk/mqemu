@@ -341,7 +341,8 @@ update_submodules: ## [Host] 初始化并更新 kernel/qemu/libvirt 子模块
 # =============================================================================
 # Host 构建：rootfs（L1 / L2）
 # =============================================================================
-prepare_busybox: ## [Host] 准备 busybox 源码与静态编译产物（l2 与 l2-mig 共用）
+# 准备 busybox 源码与静态编译产物（l2 与 l2-mig 共用）
+prepare_busybox:
 	if [ ! -d $(RUNTIME_DIR)/$(BUSYBOX_SRC) ]; then \
 		wget --directory-prefix=$(RUNTIME_DIR) https://busybox.net/downloads/$(BUSYBOX_SRC).tar.bz2; \
 		tar -C $(RUNTIME_DIR) -jxvf $(RUNTIME_DIR)/$(BUSYBOX_SRC).tar.bz2; \
@@ -352,7 +353,8 @@ prepare_busybox: ## [Host] 准备 busybox 源码与静态编译产物（l2 与 l
 		make -C $(RUNTIME_DIR)/$(BUSYBOX_SRC) -j $(BUILD_JOBS); \
 	fi
 
-prepare_dropbear: ## [Host] 准备 dropbear 源码与静态编译产物（l2 与 l2-mig 共用）
+# 准备 dropbear 源码与静态编译产物（l2 与 l2-mig 共用）
+prepare_dropbear:
 	if [ ! -d $(RUNTIME_DIR)/$(DROPBEAR_SRC) ]; then \
 		sudo apt update && \
 			sudo apt install -y autoconf; \
